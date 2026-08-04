@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Login | Iman Cleaning Service LLC</title>
+  <meta name="description" content="Log in or create an Iman Cleaning Service customer account to manage appointments and invoices.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="./customer-account.css?v=20260730">
+  <script src="./account-auth-callback.js"></script>
+</head>
+<body class="account-page">
+  <header class="account-header">
+    <nav class="account-shell account-nav" aria-label="Account navigation">
+      <a class="account-brand" href="./index.html"><img src="./assets/iman-logo-icon.png" alt=""><span>Iman Cleaning Service LLC</span></a>
+      <div class="account-nav-links"><a href="./index.html">Home</a><a class="account-primary-link" href="./book-now.html">Book Online</a></div>
+    </nav>
+  </header>
+  <main class="account-shell account-main">
+    <div class="account-auth-grid">
+      <section class="account-intro">
+        <h1>Your clean home, organized in one place.</h1>
+        <p>Your account is optional. Use it to view appointments and PDF invoices, reschedule or cancel, and book another service faster.</p>
+        <ul class="account-benefits">
+          <li>Manage upcoming appointments</li>
+          <li>Download PDF invoices</li>
+          <li>Reschedule or cancel securely</li>
+          <li>See your booking history</li>
+        </ul>
+      </section>
+      <section class="account-card" aria-labelledby="account-form-title">
+        <h2 id="account-form-title">Customer account</h2>
+        <div class="account-tabs" role="tablist" aria-label="Account action">
+          <button type="button" role="tab" aria-selected="true" data-tab="login">Log in</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="signup">Create account</button>
+        </div>
+        <form class="account-form" data-login-form novalidate>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+          <div class="account-status" data-login-status role="status"></div>
+          <button class="account-submit" type="submit">Log in</button>
+        </form>
+        <form class="account-form" data-signup-form novalidate hidden>
+          <label>Full name<input name="fullName" autocomplete="name" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Mobile phone<input type="tel" name="phone" autocomplete="tel" required></label>
+          <label>Create password<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+          <p class="account-note">Use at least 8 characters. You may need to verify your email before your first login.</p>
+          <div class="account-status" data-signup-status role="status"></div>
+          <button class="account-submit" type="submit">Create account</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const loginForm = document.querySelector("[data-login-form]");
+      const signupForm = document.querySelector("[data-signup-form]");
+      const tabs = Array.from(document.querySelectorAll("[data-tab]"));
+      const safeReturnTo = () => {
+        const value = new URLSearchParams(location.search).get("return_to") || "./account.html";
+        return value.startsWith("/") || value.startsWith("./") ? value : "./account.html";
+      };
+      const status = (element, message, success = false) => {
+        element.textContent = message;
+        element.className = `account-status${message ? " show" : ""}${success ? " success" : ""}`;
+      };
+      const showTab = (tab) => {
+        const signup = tab === "signup";
+        loginForm.hidden = signup;
+        signupForm.hidden = !signup;
+        tabs.forEach((button) => button.setAttribute("aria-selected", String(button.dataset.tab === tab)));
+      };
+      const request = async (action, body) => {
+        const response = await fetch(`/api/account/${action}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Your account request could not be completed.");
+        return data;
+      };
+      tabs.forEach((button) => button.addEventListener("click", () => showTab(button.dataset.tab)));
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!loginForm.checkValidity()) return loginForm.reportValidity();
+        const button = loginForm.querySelector("button");
+        button.disabled = true;
+        status(document.querySelector("[data-login-status]"), "Logging you in…");
+        try {
+          await request("login", Object.fromEntries(new FormData(loginForm)));
+          location.assign(safeReturnTo());
+        } catch (error) {
+          status(document.querySelector("[data-login-status]"), error.message);
+        } finally {
+          button.disabled = false;
+        }
+      });
+      signupForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!signupForm.checkValidity()) return signupForm.reportValidity();
+        const button = signupForm.querySelector("button");
+        button.disabled = true;
+        status(document.querySelector("[data-signup-status]"), "Creating your account…");
+        try {
+          const data = await request("signup", Object.fromEntries(new FormData(signupForm)));
+          if (data.signedIn) location.assign(safeReturnTo());
+          else status(document.querySelector("[data-signup-status]"), "Account created. Check your email and select the verification link. We’ll open your customer dashboard automatically.", true);
+        } catch (error) {
+          status(document.querySelector("[data-signup-status]"), error.message);
+        } finally {
+          button.disabled = false;
+        }
+      });
+      fetch("/api/account/session").then((response) => response.json()).then((data) => {
+        if (data.signedIn) location.replace(safeReturnTo());
+      }).catch(() => {});
+      if (new URLSearchParams(location.search).get("mode") === "signup") showTab("signup");
+    })();
+  </script>
+</body>
+</html>

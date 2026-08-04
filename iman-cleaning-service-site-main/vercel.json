@@ -1,0 +1,18 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/cleaners/:id",
+      "destination": "/api/cleaners?id=:id"
+    },
+    {
+      "source": "/homepage",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/booking/reminders",
+      "schedule": "*/15 * * * *"
+    }
+  ]
+}

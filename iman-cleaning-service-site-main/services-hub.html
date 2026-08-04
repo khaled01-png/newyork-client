@@ -1,0 +1,142 @@
+<!-- @dsCard group="Website" viewport="1280x720" name="Services Hub" subtitle="All NYC cleaning services — residential & commercial" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Cleaning Services | Residential &amp; Commercial | Iman Cleaning Service LLC</title>
+<meta name="description" content="Explore Iman Cleaning Service LLC's full range of NYC cleaning services — standard, deep, move-in/move-out, Airbnb, office, retail, restaurant, clinic, and post-construction. Fully insured.">
+<link rel="canonical" href="https://www.imancleaningservice.com/services-hub.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b6474">
+<meta name="author" content="Iman Cleaning Service LLC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Iman Cleaning Service LLC">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="NYC Cleaning Services | Residential &amp; Commercial | Iman Cleaning Service LLC">
+<meta property="og:description" content="Explore Iman Cleaning Service LLC's full range of NYC cleaning services — standard, deep, move-in/move-out, Airbnb, office, retail, restaurant, clinic, and post-construction. Fully insured.">
+<meta property="og:url" content="https://www.imancleaningservice.com/services-hub.html">
+<meta property="og:image" content="https://www.imancleaningservice.com/brand-card.png">
+<meta property="og:image:alt" content="Iman Cleaning Service LLC — NYC residential & commercial cleaning">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NYC Cleaning Services | Residential &amp; Commercial | Iman Cleaning Service LLC">
+<meta name="twitter:description" content="Explore Iman Cleaning Service LLC's full range of NYC cleaning services — standard, deep, move-in/move-out, Airbnb, office, retail, restaurant, clinic, and post-construction. Fully insured.">
+<meta name="twitter:image" content="https://www.imancleaningservice.com/brand-card.png">
+<link rel="stylesheet" href="./design-system.css">
+<link rel="stylesheet" href="./site.css?v=20260727-premium-services-hero">
+<link rel="stylesheet" href="./homepage-footer.css?v=20260727-footer-location">
+
+<!-- SEO: LocalBusiness. Keep in sync with visible content. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CleaningService",
+  "name": "Iman Cleaning Service LLC",
+  "url": "https://www.imancleaningservice.com/services-hub.html",
+  "logo": "https://www.imancleaningservice.com/iman-logo-icon.png",
+  "telephone": "+1-929-803-4053",
+  "email": "Info@imancleaningservice.com",
+  "priceRange": "$$",
+  "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US" },
+  "areaServed": [
+    { "@type": "City", "name": "Manhattan" },
+    { "@type": "City", "name": "Brooklyn" },
+    { "@type": "City", "name": "Queens" },
+    { "@type": "City", "name": "The Bronx" },
+    { "@type": "City", "name": "Staten Island" }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Cleaning Services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Residential Cleaning" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial Cleaning" } }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="./_ds_bundle.js"></script>
+<script src="./data.js"></script>
+<script type="text/babel" src="./chrome.jsx?v=20260729-book-online"></script>
+<script type="text/babel">
+const mount = () => {
+  if (!window.ImanChrome) return setTimeout(mount, 30);
+  const { Button, Badge, ServiceListCard } = window.ImanCleaningDesignSystem_5652ad;
+  const { Icon, Header, Footer } = window.ImanChrome;
+  const D = window.IMAN_DATA;
+
+  function Page() {
+    return (<>
+      <Header active="services" onDark />
+      <section className="page-hero on-photo center services-hub-hero" style={{ "--hero-img": "url('./home-hero-clean-living-room.jpg')" }}>
+        <div className="ds-shell page-hero-inner">
+          <span className="services-hero-eyebrow">Professional Cleaning Services</span>
+          <h1>
+            <span>Professional House,</span>
+            <span>Commercial &amp;</span>
+            <span>Window Cleaning</span>
+          </h1>
+          <p className="services-hero-location">Serving NYC &amp; Long Island</p>
+          <p className="ds-lead">Residential, commercial, move-in/move-out, deep cleaning, Airbnb, janitorial, and professional window cleaning with transparent pricing and fully insured professionals.</p>
+          <a className="services-hero-reviews" href={D.googleReviewsHref} target="_blank" rel="noopener noreferrer"
+            aria-label="Read Iman Cleaning Service reviews on Google" data-conv="google_reviews">
+            <span className="services-hero-google-mark" aria-hidden="true"><span>G</span></span>
+            <span>Read our Google Reviews <span aria-hidden="true">→</span></span>
+          </a>
+          <div className="services-hero-trust" aria-label="Service benefits">
+            <span>✓ Fully Insured</span>
+            <span>✓ Free Estimates</span>
+            <span>✓ Same-Day Availability</span>
+          </div>
+          <div className="page-hero-actions services-hero-actions">
+            <a className="services-hero-button services-hero-button-primary" href="./book-now.html"
+              aria-label="Get an instant cleaning quote" data-conv="book">Get an Instant Quote</a>
+            <a className="services-hero-button services-hero-button-secondary" href={D.phoneHref}
+              aria-label="Call Iman Cleaning Service at 929-803-4053" data-conv="call">
+              <Icon name="phone" size={18} /> Call Now
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="ds-shell">
+    <div className="sec-head sec-head-split">
+      <div><span className="ds-kicker">Two ways we help</span><h2>Residential &amp; commercial cleaning</h2></div>
+    </div>
+          <div className="two-cards">
+            {D.serviceCategories.map((c) => <ServiceListCard key={c.title} {...c} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="final-cta">
+        <div className="ds-shell final-inner">
+          <span className="ds-kicker">Need a custom quote?</span>
+          <h2>Tell us about your cleaning needs.</h2>
+          <p>Share details about your space, what needs cleaning, and your preferred date. We’ll review everything and prepare the right quote for you.</p>
+          <div className="final-actions">
+            <Button href="./quote.html" variant="accent" size="lg"
+              aria-label="Get a custom cleaning quote from Iman Cleaning Service" data-conv="quote"
+              iconRight={<Icon name="arrow" size={18} />}>Get a Custom Quote</Button>
+            <Button href={D.phoneHref} variant="secondary" size="lg"
+              aria-label="Call Iman Cleaning Service at 929-803-4053" data-conv="call"
+              iconLeft={<Icon name="phone" size={18} stroke="var(--brand)" />}>Call Now</Button>
+          </div>
+        </div>
+      </section>
+      <Footer />
+    </>);
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Page />);
+};
+mount();
+</script>
+</body>
+</html>
